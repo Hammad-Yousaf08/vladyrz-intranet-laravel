@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  # Laravel App
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: vladyrz-app
+    container_name: vladyrz-app
+    ports:
+      - "8081:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    networks:
+      - laravel
+
+  # MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: vladyrz-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: vladyrz_db
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: root
+    ports:
+      - "3306:3306"
+    networks:
+      - laravel
+
+networks:
+  laravel:
+    driver: bridge
